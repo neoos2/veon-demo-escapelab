@@ -1,0 +1,28 @@
+---
+import type { Course } from "../data/content";
+import FbButton from "./FbButton.astro";
+interface Props { course: Course; }
+const { course: c } = Astro.props;
+---
+<article class:list={["card", `card--${c.kind}`]}>
+  <header class="card__head">
+    <p class="card__group">{c.group}</p>
+    <h3 class="card__title">{c.title}</h3>
+  </header>
+  <div class="card__body">
+    <p class="card__intro">{c.intro}</p>
+    <dl class="facts">
+      <div><dt>Тривалість</dt><dd>{c.duration}</dd></div>
+      <div><dt>Занять</dt><dd>{c.lessons}</dd></div>
+      <div><dt>Формат</dt><dd>{c.format}</dd></div>
+    </dl>
+    <p class="card__status" data-rec="R-U01,MA-R07">Старт і вартість уточнюйте в куратора</p>
+    <details class="topics">
+      <summary>{c.topicsTitle}</summary>
+      <ul>{c.topics.map((t) => <li>{t}</li>)}</ul>
+    </details>
+    <div class="card__actions">
+      <FbButton class="btn--primary" label="Запитати про курс" rec="R-U02" />
+    </div>
+  </div>
+</article>

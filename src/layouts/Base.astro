@@ -1,0 +1,35 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" data-rec="SE-R08" />
+    <title data-rec="SE-R02">{title}</title>
+    <meta name="description" content={description} data-rec="SE-R02" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} data-rec="SE-R06" />
+    <meta property="og:description" content={description} data-rec="SE-R06" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="noindex" />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style is:global>
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

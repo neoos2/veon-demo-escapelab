@@ -1,0 +1,8 @@
+---
+interface Props { id: string; label: string; sub?: string; class?: string }
+const { id, label, sub, class: cls } = Astro.props;
+---
+<a class:list={["agekey", cls]} href="#kursy" data-age-key={id}>
+  <span class="agekey__age"><span class="agekey__b agekey__b--l" aria-hidden="true">[</span><span>{label}</span><span class="agekey__b agekey__b--r" aria-hidden="true">]</span></span>
+  <span class="agekey__sub">років{sub ? ` · ${sub}` : ""}</span>
+</a>

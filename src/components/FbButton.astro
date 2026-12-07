@@ -1,0 +1,12 @@
+---
+// Link to the client's Facebook page (the only confirmed contact channel). Opens in a new tab.
+import { FB_URL } from "../data/content";
+interface Props { class?: string; label?: string; short?: string; rec?: string; icon?: boolean }
+const { class: cls, label = "Написати у Facebook", short, rec, icon = false } = Astro.props;
+---
+<a class:list={["btn", cls]} href={FB_URL} target="_blank" rel="noopener noreferrer" data-rec={rec}>
+  {icon && <svg class="btn__fb" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.3h2.9V22h3.1Z"/></svg>}
+  {short ? <><span class="btn__long">{label}</span><span class="btn__short">{short}</span></> : <span>{label}</span>}
+  <svg class="btn__out" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="visually-hidden">(відкриється Facebook)</span>
+</a>

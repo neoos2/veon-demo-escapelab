@@ -1,0 +1,235 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FbButton from "../components/FbButton.astro";
+import AgeKey from "../components/AgeKey.astro";
+import CourseCard from "../components/CourseCard.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { AGES, COURSES, COURSE_CHOICES, FAQ, FB_URL, LEADERS, RESULTS, TEACHERS, ALSO } from "../data/content";
+import "../styles/site.css";
+
+const title = "EscapeLAB — онлайн-курси StartUp і дебати для дітей 7–15";
+const description = "Живі заняття в Zoom у групах до 15: підприємництво, фінансова грамотність, презентації, дебати. Курси за віком 7–8, 9–11, 12–15 і короткі курси для 11–17.";
+const NAV = [
+  ["#kursy", "Курси"], ["#format", "Як проходять заняття"], ["#komanda", "Команда"], ["#pytannya", "Питання"], ["#kontakt", "Контакти"],
+];
+const org = { "@type": "EducationalOrganization", "@id": "#org", name: "EscapeLAB", sameAs: [FB_URL] };
+const courseLd = [...new Map(Object.values(COURSES).flat().map((c) => [c.key, c])).values()].map((c) => ({
+  "@type": "Course", name: c.title, description: c.intro, provider: { "@id": "#org" },
+}));
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    org,
+    ...courseLd,
+    { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="fonts/russo-one-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/moderustic-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="img/logo.webp" type="image/webp" />
+    <meta property="og:image" content="img/logo.webp" data-rec="SE-R06" />
+    <meta property="og:image:alt" content="Логотип EscapeLAB" />
+    <style is:inline data-rec="R-S01,GA-R007">
+      @font-face{font-family:"Russo One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+      @font-face{font-family:"Russo One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:"Moderustic";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/moderustic-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+      @font-face{font-family:"Moderustic";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/moderustic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:"Russo One Fallback";src:local("Arial");size-adjust:108%;ascent-override:92%;descent-override:24%}
+      @font-face{font-family:"Moderustic Fallback";src:local("Arial");size-adjust:104%;ascent-override:96%;descent-override:26%}
+    </style>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} data-rec="SE-R05"></script>
+  </Fragment>
+
+  <header slot="header" class="header" data-rec="R-U02,MA-R05,S-R004">
+    <div class="header__in container">
+      <a class="logo" href="#top" aria-label="EscapeLAB — на початок сторінки">
+        <img src="img/logo.webp" width="44" height="44" alt="" />
+        <span class="logo__word">EscapeLAB</span>
+      </a>
+      <nav id="menu" class="nav" aria-label="Основне меню" data-rec="R-U04">
+        <ul class="nav__list">
+          {NAV.map(([h, t]) => <li><a href={h}>{t}</a></li>)}
+        </ul>
+        <p class="nav__phone"><a href="tel:+380937557798">+380 93 755 7798</a></p>
+        <FbButton class="btn--primary nav__fb" icon />
+      </nav>
+      <div class="header__actions">
+        <FbButton class="btn--primary header__fb" label="Написати у Facebook" short="Написати" icon />
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="burger__lines" aria-hidden="true"></span>
+          <span class="visually-hidden">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <Section id="hero" class="hero on-blue" rec="R-U03,R-U02,GA-R002,MA-R05,MA-R06,MA-R07">
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1 data-rec="SE-R01,R-S02,GA-R007"><span class="nw">Онлайн-курси</span> StartUp і «Мистецтво дебатів» для дітей <span class="br">7–15</span> років</h1>
+        <p class="hero__lead">Живі заняття в Zoom у групах до 15 учнів: підприємництво, фінанси, презентації й дебати. Куратор групи на зв’язку.</p>
+        <FbButton class="btn--onblue btn--lg" icon />
+        <p class="hero__phone">або зателефонуйте <a href="tel:+380937557798">+380 93 755 7798</a></p>
+      </div>
+      <div class="hero__ages">
+        <div class="agegrid" role="group" aria-label="Оберіть вік дитини">
+          {AGES.map((a) => <AgeKey id={a.id} label={a.label} />)}
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kursy" class="block kursy" rec="R-U05,R-U08">
+    <div class="container">
+      <h2 class="h2">Курси за віком</h2>
+      <p class="block__lead">Оберіть вік дитини, і курси з’являться поруч з однаковими полями для порівняння. <FutureLink note="Розділ у розробці" class="future-link--inline">Окремі сторінки курсів</FutureLink> з’являться в повній версії сайту.</p>
+      <div class="tabs" role="tablist" aria-label="Вік дитини" data-rec="R-S06">
+        {AGES.map((a, i) => (
+          <button class="tab" type="button" role="tab" id={`tab-${a.id}`} aria-controls={`panel-${a.id}`} aria-selected={a.id === "9-11" ? "true" : "false"} tabindex={a.id === "9-11" ? 0 : -1} data-age-tab={a.id}>
+            <span class="agekey__b agekey__b--l" aria-hidden="true">[</span><span>{a.label}</span><span class="agekey__b agekey__b--r" aria-hidden="true">]</span><span class="visually-hidden"> років</span>
+          </button>
+        ))}
+      </div>
+      {AGES.map((a) => (
+        <div class="panel" role="tabpanel" id={`panel-${a.id}`} aria-labelledby={`tab-${a.id}`} data-age-panel={a.id} hidden={false} data-default={a.id === "9-11" ? "" : undefined}>
+          <p class="panel__age">Для віку {a.label} років</p>
+          <div class="cards">
+            {COURSES[a.id].map((c) => <CourseCard course={c} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="format" class="format on-blue">
+    <div class="container">
+      <h2 class="h2">Як проходять заняття</h2>
+      <div class="bar" data-reveal role="img" aria-label="Одне заняття: 20% теорії і 80% практики">
+        <div class="bar__seg bar__seg--theory"><span class="bar__fill"></span><span class="bar__txt"><b>20%</b> теорія</span></div>
+        <div class="bar__seg bar__seg--practice"><span class="bar__fill"></span><span class="bar__txt"><b>80%</b> практика</span></div>
+      </div>
+      <dl class="rows">
+        <div><dt>Живе заняття в Zoom</dt><dd>Навчання в реальному часі з викладачем. Потрібен ноутбук або комп’ютер з інтернетом.</dd></div>
+        <div><dt>Група до 15 учнів</dt><dd>Невеликі групи — максимум уваги кожній дитині.</dd></div>
+        <div><dt>2 рази на тиждень</dt><dd>Порційна інформація. Заняття триває 45–60 хв, у дебатах — 1–1,5 год.</dd></div>
+        <div><dt>Куратор групи</dt><dd>Супровід дитини з академічних, організаційних і технічних питань.</dd></div>
+        <div><dt>Кабінет учня</dt><dd>Результат кожного заняття видно в особистому кабінеті дитини.</dd></div>
+        <div><dt>Пропустили заняття?</dt><dd>Запис відеоуроку, додаткові матеріали й зворотний зв’язок від викладача.</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section id="rezultat" class="block rezultat">
+    <div class="container">
+      <h2 class="h2">Що отримають діти й батьки</h2>
+      <div class="split">
+        <div class="split__col">
+          <h3 class="h3">Для батьків</h3>
+          <ul class="plain">{RESULTS.parents.map((r) => <li><strong>{r.t}</strong><span>{r.d}</span></li>)}</ul>
+        </div>
+        <div class="split__mid" aria-hidden="true">][</div>
+        <div class="split__col">
+          <h3 class="h3">Для дитини</h3>
+          <ul class="plain">{RESULTS.child.map((r) => <li><strong>{r.t}</strong><span>{r.d}</span></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="komanda" class="block komanda" rec="R-U07,R-S03">
+    <div class="container">
+      <h2 class="h2">Команда EscapeLAB</h2>
+      <ul class="team">
+        {LEADERS.map((p) => (
+          <li class="member">
+            <img src={`img/${p.img}.webp`} width="120" height="120" loading="lazy" decoding="async" alt={`${p.name}, ${p.role}`} />
+            <p class="person__name">{p.name}</p><p class="person__role">{p.role}</p><p class="person__about">{p.about}</p>
+          </li>
+        ))}
+        {TEACHERS.map((t) => (
+          <li class="member">
+            <img src={`img/${t.img}.webp`} width="120" height="120" loading="lazy" decoding="async" alt={`${t.name}, ${t.role}`} />
+            <p class="person__name">{t.name}</p><p class="person__role">{t.role}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="also"><strong>Також викладають:</strong> {ALSO.map((t, i) => <>{i > 0 && "; "}{t.name} ({t.role})</>)}.</p>
+    </div>
+  </Section>
+
+  <Section id="start" class="block start">
+    <div class="container">
+      <h2 class="h2">Як почати</h2>
+      <ol class="route">
+        <li>Розмова з куратором, ознайомчий період</li>
+        <li class="route__arrow" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24"><path d="M2 12h34m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li>Вступне тестування</li>
+        <li class="route__arrow" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24"><path d="M2 12h34m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li>Вибір напряму і групи</li>
+      </ol>
+      <div class="start__actions">
+        <FbButton class="btn--primary btn--lg" icon />
+        <FutureLink note="Розділ у розробці" class="start__test">Пройти тест на вибір напряму</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="pytannya" class="block faq" rec="R-U07,SE-R05">
+    <div class="container faq__in">
+      <h2 class="h2">Питання й відповіді</h2>
+      <div class="faq__list">
+        {FAQ.map((f) => (
+          <details class="qa"><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakt" class="kontakt" rec="R-U02">
+    <div class="container kontakt__in">
+      <div class="kontakt__text">
+        <h2 class="h2">Написати куратору</h2>
+        <p class="block__lead nojs-only">Напишіть куратору на сторінці EscapeLAB у Facebook або зателефонуйте.</p>
+        <p class="block__lead js-only">Зберіть повідомлення кліками, скопіюйте його й надішліть на сторінці EscapeLAB у Facebook. З цього сайту нічого не надсилається.</p>
+        <fieldset class="choice js-only" data-draft-ages>
+          <legend>Вік дитини</legend>
+          {AGES.map((a) => <label class="chip"><input type="radio" name="age" value={a.label} data-age-radio={a.id} checked={a.id === "9-11"} /><span>[{a.label}]</span></label>)}
+        </fieldset>
+        <fieldset class="choice js-only" data-draft-courses>
+          <legend>Курс</legend>
+          {COURSE_CHOICES.map((c, i) => <label class="chip" data-ages={c.ages.join(" ")}><input type="radio" name="course" value={c.id} checked={i === 0} /><span>[{c.label}]</span></label>)}
+        </fieldset>
+      </div>
+      <div class="kontakt__draft">
+        <p class="bubble js-only" id="draft">Вітаю! Моїй дитині <span class="gap" data-gap="age">[9–11]</span> років, цікавить <span class="gap" data-gap="course">[StartUp]</span>. Підкажіть, коли старт найближчої групи і вартість?</p>
+        <div class="kontakt__btns">
+          <button class="btn btn--primary btn--lg btn--nowrap" type="button" style="white-space:nowrap" data-copy hidden>Скопіювати і написати<span class="visually-hidden"> у Facebook</span></button>
+          <FbButton class="btn--outline btn--lg" label="Просто відкрити Facebook" />
+        </div>
+        <p class="kontakt__phone">Або зателефонуйте: <a href="tel:+380937557798" data-rec="R-U02">+380 93 755 7798</a></p>
+        <p class="copied" role="status" aria-live="polite" data-copied></p>
+      </div>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="footer" data-rec="R-U01,R-U07,MA-R05,MA-R07">
+    <div class="container footer__in">
+      <a class="logo" href="#top" aria-label="EscapeLAB — на початок сторінки"><img src="img/logo.webp" width="44" height="44" alt="" /><span class="logo__word">EscapeLAB</span></a>
+      <ul class="footer__nav">
+        {NAV.map(([h, t]) => <li><a href={h}>{t}</a></li>)}
+        <li><a href={FB_URL} target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+        <li><a href="tel:+380937557798">+380 93 755 7798</a></li>
+      </ul>
+      <ul class="footer__legal">
+        <li><FutureLink note="Розділ у розробці">Вхід до кабінету</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Договір оферти</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../scripts/ui.ts"></script>
+</Base>

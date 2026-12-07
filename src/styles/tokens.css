@@ -1,0 +1,52 @@
+/* Hallmark · shape: single-page · genre: playful · theme: custom · job: book · idea: "Квадратні дужки з логотипа [Esc] — це місце, куди батьки підставляють вік своєї дитини, і вся сторінка відповідає саме для цього віку." · vibe: "синє поле бренду, дужки-вік, чесні факти"
+ * surface: absolute · paper: #FFFFFF · accent: #0A50F0 · display: Russo One · body: Moderustic · hero: суцільне синє поле, H1 із віком у дужках, кнопка Facebook і чотири клавіші-віки · nav: sticky-top · footer: світлий блок #EAF0FE з якорями і FutureLink · imagery: client photos · signature: клавіші-віки [7–8] [9–11] [12–15] [11–17], які ведуть усю сторінку
+ * axes: #FFFFFF/Russo One/#0A50F0 · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 23 · posture: committed · концепція (design/concept.md п. 5): суцільне синє поле бренду #0A50F0 на першому екрані і двох смугах, колір бренду є площиною, а не акцентом-прикрасою */
+/* Hallmark · waive 7b · --color-white: #FFFFFF · затверджена концепція клієнта (design/concept.md п. 5): білий папір і білий текст на синьому полі бренду #0A50F0, колір бренду не змішуємо */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, портрети керівництва лише 100 px у джерелі — показано малими й однакового розміру, а не великими */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-brand: #0A50F0;
+  --color-brand-hover: #0840C4;
+  --color-green: #54B13C;
+  --color-ink: #0E1630;
+  --color-muted: #4A5470;
+  --color-white: #FFFFFF;
+  --color-surface: #EAF0FE;
+  --color-line: #CDD5EA;
+
+  --color-rule-blue: #6D96F5; /* 50% white on brand blue, solid */
+  --color-bg: var(--color-white);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-brand);
+  --focus: var(--color-brand);
+
+  --font-display: "Russo One", "Russo One Fallback", system-ui, sans-serif;
+  --font-body: "Moderustic", "Moderustic Fallback", system-ui, sans-serif;
+
+  --fs-0: 1rem;
+  --fs-1: 1.25rem;
+  --fs-2: 1.5625rem;
+  --fs-3: 1.9375rem;
+  --fs-4: 2.4375rem;
+  --fs-5: 3.8125rem;
+  --fs-hero: clamp(2.25rem, 1.2rem + 3.4vw, var(--fs-5));
+
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 80px;
+  --s-7: 128px;
+  --section-gap: clamp(var(--s-6), 10vw, var(--s-7));
+
+  --radius: 24px;
+  --radius-sm: 12px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: clamp(1.25rem, 0.6rem + 1.6vw, 2rem);
+  --container: 1200px;
+  --header-h: 64px;
+}
+@media (min-width: 900px) { :root { --header-h: 76px; } }
